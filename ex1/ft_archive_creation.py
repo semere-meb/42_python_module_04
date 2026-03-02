@@ -10,17 +10,18 @@ def main() -> None:
         with open(file_name, "x") as file:
             print("Storage unit created successfully...\n")
 
-            lines = [
+            print("Inscribing preservation data...")
+            raw_lines = [
                 "New quantum algorithm discovered",
                 "Efficiency increased by 37%",
                 "Archived by Data Archivist trainee",
             ]
 
             i = 0
-            while i < len(lines):
-                file.write(lines[i])
-                file.write("\n")
-                print(f"[ENTRY {i + 1:03}] {lines[i]}")
+            while i < len(raw_lines):
+                line = f"[ENTRY {i + 1:03}] {raw_lines[i]}\n"
+                file.write(line)
+                print(line, end="")
                 i += 1
 
             print("\nData inscription complete. Storage unit sealed.")

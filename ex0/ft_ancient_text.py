@@ -32,10 +32,9 @@ def main() -> None:
                 print("\nRECOVERED DATA:")
 
                 lines = get_lines(content)
-                i = 0
-                while i < len(lines):
-                    print(f"[FRAGMENT {i + 1:03}] {lines[i]}")
-                    i += 1
+                for line in lines:
+                    print(line)
+
         print("\nData recovery complete. Storage unit disconnected")
     except FileNotFoundError:
         print("\nERROR: Storage vault not found")
