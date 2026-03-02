@@ -20,7 +20,7 @@ def get_lines(s: str) -> list:
 def main() -> None:
     print("=== CYBER ARCHIVES - DATA RECOVERY SYSTEM ===")
 
-    file_name = r"attachements/ancient_fragment.txt"
+    file_name = r"ancient_fragment.txt"
 
     print(f"Accessing Storage vault: {file_name}")
     try:

@@ -1,5 +1,6 @@
 #! /usr/bin/env python3
 
+
 def get_lines(s: str) -> list:
     res = []
 
@@ -19,11 +20,11 @@ def get_lines(s: str) -> list:
 def main() -> None:
     print("=== CYBER ARCHIES - VAULT SECURITY SYSTEM ===\n")
 
-    file_name_r = r"attachements/classified_data.txt"
+    file_name_r = r"classified_data.txt"
     file_name_w = r"security_protocols.txt"
 
     print("Initializing secure vault access...")
-    with open(file_name_r, 'r') as file_r, open(file_name_w, 'w') as file_w:
+    with open(file_name_r, "r") as file_r, open(file_name_w, "w") as file_w:
         print("Vault  connection established with failsafe protocols")
 
         print("\nSECURE EXTRACTION:")
