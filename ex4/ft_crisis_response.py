@@ -10,15 +10,14 @@ def secure_access(file_name: str) -> None:
         print(f"CRISIS ALERT: Attempting access to '{file_name}'")
         print("RESPONSE: Archive not found in storage matrix")
         print("STATUS: Crisis handled, system stable")
+    except PermissionError:
+        print(f"CRISIS ALERT: Attempting access to '{file_name}'")
+        print("RESPONSE: Security protocols deny access")
+        print("STATUS: Crisis handled, security maintained")
     else:
-        if "[CLASSIFIED]" in data:
-            print(f"CRISIS ALERT: Attempting access to '{file_name}'")
-            print("RESPONSE: Security protocols deny access")
-            print("STATUS: Crisis handled, security maintained")
-        else:
-            print(f"ROUTINE ACCESS: Attempting access to '{file_name}'")
-            print(f"SUCCESS: Archives recovered - {data}")
-            print("STATUS: Normal operations resumed")
+        print(f"ROUTINE ACCESS: Attempting access to '{file_name}'")
+        print(f"SUCCESS: Archives recovered - {data}")
+        print("STATUS: Normal operations resumed")
 
 
 def main() -> None:

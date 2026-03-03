@@ -24,22 +24,25 @@ def main() -> None:
     file_name_w = r"security_protocols.txt"
 
     print("Initializing secure vault access...")
-    with open(file_name_r, "r") as file_r, open(file_name_w, "w") as file_w:
-        print("Vault  connection established with failsafe protocols")
+    try:
+        with open(file_name_r, "r") as file_r, open(file_name_w, "w") as file_w:
+            print("Vault  connection established with failsafe protocols")
 
-        print("\nSECURE EXTRACTION:")
-        lines_r = get_lines(file_r.read())
-        for line in lines_r:
-            print(line)
+            print("\nSECURE EXTRACTION:")
+            lines_r = get_lines(file_r.read())
+            for line in lines_r:
+                print(line)
 
-        print("\nSECURE PRESERVATION:")
-        lines_w = ["[CLASSIFIED] New security protocols archived"]
-        for line in lines_w:
-            file_w.write(line)
-            print(line)
-    print("Vault automatically sealed upon completion")
-
-    print("\nAll vault operations completed with maximum security.")
+            print("\nSECURE PRESERVATION:")
+            lines_w = ["[CLASSIFIED] New security protocols archived"]
+            for line in lines_w:
+                file_w.write(line)
+                print(line)
+    except FileNotFoundError:
+        print(f"ERROR: file '{file_name_r}' not found")
+    finally:
+        print("Vault automatically sealed upon completion")
+        print("\nAll vault operations completed with maximum security.")
 
 
 if __name__ == "__main__":

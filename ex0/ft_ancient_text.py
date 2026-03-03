@@ -24,20 +24,21 @@ def main() -> None:
 
     print(f"Accessing Storage vault: {file_name}")
     try:
-        with open(file_name, "r") as file:
-            print("Connection established...")
+        file = open(file_name, "r")
+        print("Connection established...")
 
-            content = file.read()
-            if content != "":
-                print("\nRECOVERED DATA:")
+        content = file.read()
+        if content != "":
+            print("\nRECOVERED DATA:")
 
-                lines = get_lines(content)
-                for line in lines:
-                    print(line)
-
-        print("\nData recovery complete. Storage unit disconnected")
+            lines = get_lines(content)
+            for line in lines:
+                print(line)
     except FileNotFoundError:
         print("\nERROR: Storage vault not found")
+    finally:
+        file.close()
+        print("\nData recovery complete. Storage unit disconnected")
 
 
 if __name__ == "__main__":

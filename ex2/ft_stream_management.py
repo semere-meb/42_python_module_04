@@ -7,17 +7,13 @@ import sys
 def main() -> None:
     print("=== CYBER ARCHIVES - COMMUNICATION SYSTEM ===\n")
 
-    print("Input Stream active. Enter archivist ID: ", end="", file=sys.stdout)
-    name = input("")
-    print("Input Stream active. Enter status report: ",
-          end="", file=sys.stdout)
-    status = input("")
+    name = input("Input Stream active. Enter archivist ID: ")
+    status = input("Input Stream active. Enter status report: ")
 
-    print(f"\n[STANDARD] Archive status from {name}: {status}",
-          file=sys.stdout)
+    print(f"\n[STANDARD] Archive status from {name}: {status}")
     print("[ALERT] System diagnostic: Communication channels verified",
           file=sys.stderr)
-    print("[STANDARD] Data transmission complete", file=sys.stdout)
+    print("[STANDARD] Data transmission complete")
 
     print("\nThree-channel communication test successfull.")
 
