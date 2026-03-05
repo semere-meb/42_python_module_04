@@ -20,12 +20,12 @@ def get_lines(s: str) -> list:
 def main() -> None:
     print("=== CYBER ARCHIES - VAULT SECURITY SYSTEM ===\n")
 
-    file_name_r = r"classified_data.txt"
-    file_name_w = r"security_protocols.txt"
+    rfile_name = r"classified_data.txt"
+    wfile_name = r"security_protocols.txt"
 
     print("Initializing secure vault access...")
     try:
-        with open(file_name_r, "r") as file_r, open(file_name_w, "w") as file_w:
+        with open(rfile_name, "r") as file_r, open(wfile_name, "w") as file_w:
             print("Vault  connection established with failsafe protocols")
 
             print("\nSECURE EXTRACTION:")
@@ -39,7 +39,7 @@ def main() -> None:
                 file_w.write(line)
                 print(line)
     except FileNotFoundError:
-        print(f"ERROR: file '{file_name_r}' not found")
+        print(f"ERROR: file '{rfile_name}' not found")
     finally:
         print("Vault automatically sealed upon completion")
         print("\nAll vault operations completed with maximum security.")

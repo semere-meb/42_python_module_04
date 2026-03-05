@@ -7,7 +7,7 @@ def main() -> None:
     file_name = "new_discovery.txt"
     print(f"Initializing {file_name}")
     try:
-        file = open(file_name, "x") 
+        file = open(file_name, "x")
         print("Storage unit created successfully...\n")
 
         print("Inscribing preservation data...")
